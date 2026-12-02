@@ -562,3 +562,70 @@ footer.site-footer {
 .math-active .section-tab:not(.active) { background: #fff; color: #70204a; border-color: #d69ab9; }
 .math-active .section-tab:not(.active):hover { background: #f9d7e8; }
 .math-active .section-tab:focus-visible { outline: 3px solid #54213e; outline-offset: 3px; }
+
+/* ---- Unit 3 tab group, diagrams, short answers (2026-12-02) ---- */
+.tab-group {
+  flex-basis: 100%;
+  margin-top: 6px;
+  padding: 10px 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px dashed rgba(255, 255, 255, 0.45);
+}
+.tab-group-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; text-align: center; }
+.tab-group-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tab-group .section-tab { min-width: 0; flex: 1 1 140px; max-width: 220px; padding: 8px 10px; }
+.section-tab .tab-sub { font-size: 0.74rem; font-weight: 500; opacity: 0.9; line-height: 1.2; text-align: center; }
+.math-active .tab-group { background: #fff6fa; border-color: #d69ab9; }
+.u3-pdfs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.u3-pdfs a {
+  display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; color: #1d3557;
+  font-weight: 700; font-size: 0.9rem; text-decoration: none; border: 1px solid #c9d6df;
+}
+.u3-pdfs a:hover, .u3-pdfs a:focus-visible { background: #eaf2f8; }
+.diagram-wrap img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.u3-keyfig { display: block; margin-top: 6px; font-weight: 700; }
+.u3-keyfig img { display: block; width: 100%; max-width: 760px; height: auto; margin-top: 6px; background: #fff; border-radius: 8px; border: 1px solid #e3ecf1; }
+.u3-imgerr { color: #9b1c2c; font-weight: 700; }
+.u3-num {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 1.7em;
+  border-radius: 50%; background: #bd216b; color: #fff; font-weight: 700; font-size: 0.9em;
+}
+.short-label { display: block; font-weight: 700; font-size: 0.9rem; margin: 8px 0 4px; }
+.short-answer {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 10px 12px;
+  border: 1.5px solid #c9d6df; border-radius: 10px; resize: vertical;
+}
+.short-answer:focus { outline: 3px solid #a8c5da; border-color: #457b9d; }
+.feedback.self { background: #f4f1fb; border-color: #cfc3ea; }
+.model-answer { margin: 8px 0; padding: 10px 12px; background: #fff; border-radius: 8px; border: 1px solid #e3ecf1; }
+.self-grade { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-weight: 700; }
+.btn-self { padding: 10px 14px; border-radius: 10px; border: 1.5px solid #c9d6df; background: #fff; font-weight: 700; cursor: pointer; min-height: 44px; }
+.btn-self.yes.picked { background: #dbeee0; border-color: #2e8b57; }
+.btn-self.no.picked { background: #fbdde1; border-color: #c0392b; }
+@media (max-width: 560px) {
+  .tab-group .section-tab { flex: 1 1 calc(50% - 8px); max-width: none; }
+  .u3-pdfs a { text-align: center; }
+}
+@media print {
+  .u3-pdfs { display: none; }
+  .diagram-wrap img { max-width: 100%; }
+}
+
+/* phone: compact tab grid so the questions start sooner; fix tall label rows in column layout */
+@media (max-width: 560px) {
+  .section-tabs { gap: 6px; }
+  .section-tab { min-width: 0; flex: 1 1 calc(50% - 6px); padding: 7px 6px; border-radius: 10px; }
+  .section-tab .tab-title { font-size: 0.9rem; line-height: 1.2; text-align: center; }
+  .section-tab .tab-count { font-size: 0.72rem; }
+  .tab-group { padding: 8px 6px 10px; }
+  .tab-group .section-tab .tab-sub { display: none; }
+  .tab-group .section-tab { flex: 1 1 calc(33.33% - 6px); }
+  .dz-desc { flex-basis: auto; }
+  .dropzone-row:has(.u3-num) { flex-direction: row; align-items: center; flex-wrap: nowrap; }
+  .dropzone-row:has(.u3-num) .dz-desc { flex: 0 0 auto; }
+  .dropzone-row:has(.u3-num) .dropzone-slot { flex: 1 1 auto; }
+  .u3-pdfs a { flex: 1 1 calc(50% - 8px); font-size: 0.82rem; padding: 8px 6px; }
+}
+.u3-zoom { display: inline-block; margin-top: 8px; font-size: 0.85rem; font-weight: 700; color: #1d3557; }
+@media print { .u3-zoom { display: none; } }

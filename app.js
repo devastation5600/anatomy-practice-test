@@ -46,10 +46,24 @@ const SECTIONS = [
   }
 ];
 
+/* Unit 3 — Nervous System & Senses (generated from the PDF packet's question bank; see unit3/unit3.js).
+   Grouped under their own heading in the tab bar; deep links are #u3-test-a … #u3-cumulative. */
+const UNIT3_GROUP = "Unit 3 &middot; Nervous System &amp; Senses";
+(typeof UNIT3_TESTS !== "undefined" ? UNIT3_TESTS : []).forEach(t => {
+  SECTIONS.push({
+    key: t.key, hash: t.hash, group: UNIT3_GROUP,
+    title: `Unit 3 ${t.short}`, tabTitle: t.short, tabSub: t.sub,
+    questions: t.questions,
+    intro: `<strong>${t.title}</strong> &middot; ${t.questions.length} questions. ` +
+      `Short answers: write yours, then compare with the model answer and mark yourself.` +
+      `<span class="u3-pdfs"><a href="${t.pdf}" download>📄 Printable test (PDF)</a><a href="${t.keyPdf}" download>🔑 Answer key (PDF)</a></span>`
+  });
+});
+
 const state = {
   active: SECTIONS[0],
   // per section, per question: { correct: bool, pickedIndex / pickedSet / values }
-  results: { math: {}, bas: {}, brn: {}, lbl: {}, crn: {}, mem: {} }
+  results: Object.fromEntries(SECTIONS.map(s => [s.key, {}]))
 };
 
 let selectedChip = null;
@@ -60,13 +74,24 @@ function $all(sel, root = document) { return Array.from(root.querySelectorAll(se
 
 function qid(sec, q) { return `${sec.key}-${q.id}`; }
 
-function renderTabs() {
-  $("#sectionTabs").innerHTML = SECTIONS.map(sec => `
+function tabHTML(sec) {
+  return `
     <button class="section-tab" data-section="${sec.key}" id="tab-${sec.key}">
-      <span class="tab-title">${sec.title}</span>
+      <span class="tab-title">${sec.tabTitle || sec.title}</span>
+      ${sec.tabSub ? `<span class="tab-sub">${sec.tabSub}</span>` : ""}
       <span class="tab-count">${sec.questions.length} questions</span>
-    </button>
-  `).join("");
+    </button>`;
+}
+
+function renderTabs() {
+  const groups = [];
+  SECTIONS.filter(s => s.group).forEach(s => { if (!groups.includes(s.group)) groups.push(s.group); });
+  $("#sectionTabs").innerHTML = SECTIONS.filter(s => !s.group).map(tabHTML).join("") +
+    groups.map(g => `
+      <div class="tab-group" role="group" aria-label="${g.replace(/&[a-z]+;/g, " ")}">
+        <div class="tab-group-title">${g}</div>
+        <div class="tab-group-row">${SECTIONS.filter(s => s.group === g).map(tabHTML).join("")}</div>
+      </div>`).join("");
   $("#sectionTabs").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-section]");
     if (!btn) return;
@@ -172,6 +197,9 @@ function renderQuestion(sec, q) {
 
   if (q.type === "input") {
     bodyHTML += fieldRowHTML(sec, q);
+  } else if (q.type === "short") {
+    bodyHTML += `<label class="short-label" for="sa-${qid(sec, q)}">Your answer</label>
+      <textarea class="short-answer" id="sa-${qid(sec, q)}" rows="4" placeholder="Write your answer in your own words, then press Check Answer."></textarea>`;
   } else if (q.type === "dragdrop") {
     bodyHTML += dragdropHTML(sec, q);
   } else {
@@ -237,6 +265,11 @@ function gradeQuestion(sec, q) {
     });
     return { correct: allCorrect, values, fieldStatus };
   }
+  if (q.type === "short") {
+    const el = document.getElementById(`sa-${qid(sec, q)}`);
+    if (!el || !el.value.trim()) return null;
+    return { selfGrade: true, text: el.value.trim() };
+  }
   if (q.type === "dragdrop") {
     const values = {};
     let allFilled = true;
@@ -263,6 +296,33 @@ function findMistakeNote(q, key, value) {
   if (!q.mistakes) return null;
   const hit = q.mistakes.find(m => m.key === key && closeEnough(value, m.near, 1.2));
   return hit ? hit.note : null;
+}
+
+function renderShortFeedback(sec, q) {
+  const box = document.getElementById(`feedback-${qid(sec, q)}`);
+  box.classList.remove("correct", "incorrect");
+  box.classList.add("show", "self");
+  box.innerHTML = `<div class="feedback-status">📝 Compare your answer with the model answer</div>
+    <div class="model-answer"><strong>Model answer:</strong> ${q.modelAnswer}</div>
+    <h4>Grading note</h4><ol>${q.explanation.map(s => `<li>${s}</li>`).join("")}</ol>
+    <div class="self-grade no-print" role="group" aria-label="Mark yourself">
+      <span>Did you get the key ideas?</span>
+      <button class="btn-self yes" data-self="1" data-q="${q.id}">✅ I got it</button>
+      <button class="btn-self no" data-self="0" data-q="${q.id}">❌ I missed it</button>
+    </div>`;
+}
+
+function recordSelfGrade(sec, id, correct) {
+  const q = sec.questions.find(qq => qq.id === id);
+  const result = { correct, self: true };
+  state.results[sec.key][id] = result;
+  const box = document.getElementById(`feedback-${qid(sec, q)}`);
+  box.classList.remove("self", "correct", "incorrect");
+  box.classList.add(correct ? "correct" : "incorrect");
+  box.querySelector(".feedback-status").textContent = correct ? "✅ Marked: got it" : "❌ Marked: missed it — reread the model answer and try again tomorrow";
+  box.querySelectorAll(".btn-self").forEach(b => b.classList.toggle("picked", b.dataset.self === (correct ? "1" : "0")));
+  updateJumpBtn(sec, q, result);
+  updateScorePill();
 }
 
 function renderFeedback(sec, q, result) {
@@ -369,6 +429,10 @@ function handleCheck(sec, id) {
     box.classList.add("show", "incorrect");
     box.classList.remove("correct");
     box.innerHTML = `<div class="feedback-status">⚠️ Please answer first</div><p>Fill in your answer, then click Check Answer.</p>`;
+    return;
+  }
+  if (result.selfGrade) {
+    renderShortFeedback(sec, q);
     return;
   }
   state.results[sec.key][id] = result;
@@ -531,6 +595,8 @@ function init() {
   container.addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-check]");
     if (btn) handleCheck(state.active, parseInt(btn.dataset.check, 10));
+    const selfBtn = e.target.closest("button[data-self]");
+    if (selfBtn) recordSelfGrade(state.active, parseInt(selfBtn.dataset.q, 10), selfBtn.dataset.self === "1");
   });
 
   $("#jumpNav").addEventListener("click", (e) => {

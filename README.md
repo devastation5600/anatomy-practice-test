@@ -86,3 +86,38 @@ problems (Q13–Q40) with worked solutions. Added variations include proof
 error analysis, included angles, supplementary-angle algebra, missing bases,
 ordered/unordered parallelogram vertices, rectangle counterexamples, and
 square centers/diagonals. #119 remains intentionally excluded.
+
+
+## Unit 3 — Nervous System & Senses (2026-12-02)
+The tab bar has a separate **Unit 3 · Nervous System & Senses** group with
+five self-grading tests. The older tabs are unchanged. Deep links:
+
+| Tab | Link | Questions |
+|---|---|---|
+| Test A: Divisions & Nervous Tissue | `#u3-test-a` | 20 |
+| Test B: Neurons, Synapse, Action Potential & NMJ | `#u3-test-b` | 20 |
+| Test C: Spinal Cord, Brain, Reflex Arc & Autonomic | `#u3-test-c` | 19 |
+| Test D: Senses (Eye & Ear), Endocrine & Brain Glands | `#u3-test-d` | 20 |
+| Cumulative Test (all of Unit 3) | `#u3-cumulative` | 40 |
+
+- The questions and answer keys match the printable PDFs exactly. The
+  multiple-choice letters and diagram numbers are the same on the site and on paper.
+- Question types:
+  - Multiple choice and true/false have one keyed answer each.
+  - Matching, categorizing, sequencing and **label-the-diagram** use the
+    tap-a-term, tap-its-box drag-drop.
+  - Diagrams are numbered SVGs. After Check Answer the labeled answer diagram appears.
+  - **Short answers**: type yours, press Check Answer to see the model answer,
+    then mark yourself *got it* or *missed it*. Your mark counts toward the score.
+- **PDFs**: every Unit 3 tab has *Printable test* and *Answer key* buttons.
+  The files live in `unit3/pdfs/`:
+  - `Test-A-Divisions-and-Nervous-Tissue.pdf` (+ `-ANSWER-KEY.pdf`)
+  - `Test-B-Neurons-Synapse-Action-Potential.pdf` (+ key)
+  - `Test-C-Spinal-Cord-Brain-Reflexes-Autonomic.pdf` (+ key)
+  - `Test-D-Senses-Endocrine-Brain-Glands.pdf` (+ key)
+  - `Cumulative-Test-Unit-3.pdf` (+ key)
+- Files:
+  - `unit3/unit3.js` holds the question data. It is generated from the
+    accuracy-checked question bank, so regenerate it rather than hand-editing it.
+  - `unit3/diagrams/*_test.svg` are the numbered diagrams and `*_key.svg` the labeled ones.
+  - `app.js` adds the Unit 3 tabs, the tab group and the short-answer type.
