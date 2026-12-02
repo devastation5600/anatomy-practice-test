@@ -245,7 +245,7 @@ const UNIT3_TESTS = [
    {
     "id": 11,
     "topic": "Matching",
-    "prompt": "Match each neuroglial cell to its job. Write the letter.",
+    "prompt": "Match each neuroglial cell to its job. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -291,7 +291,7 @@ const UNIT3_TESTS = [
    {
     "id": 12,
     "topic": "Matching",
-    "prompt": "Vocabulary: match each term to its definition.",
+    "prompt": "Vocabulary: match each term to its definition. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -343,7 +343,7 @@ const UNIT3_TESTS = [
    {
     "id": 13,
     "topic": "Categorize",
-    "prompt": "Sort each structure into CNS or PNS. Write C or P.",
+    "prompt": "Sort each structure into CNS or PNS. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -1030,7 +1030,7 @@ const UNIT3_TESTS = [
    {
     "id": 17,
     "topic": "Matching",
-    "prompt": "Vocabulary: match each term to its definition.",
+    "prompt": "Vocabulary: match each term to its definition. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -1356,7 +1356,7 @@ const UNIT3_TESTS = [
    {
     "id": 6,
     "topic": "Matching",
-    "prompt": "Match each brain part to its function.",
+    "prompt": "Match each brain part to its function. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -1550,7 +1550,7 @@ const UNIT3_TESTS = [
    {
     "id": 12,
     "topic": "Categorize",
-    "prompt": "Categorize each autonomic response. Write S (sympathetic) or P (parasympathetic).",
+    "prompt": "Categorize each autonomic response as sympathetic or parasympathetic. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -2044,7 +2044,7 @@ const UNIT3_TESTS = [
    {
     "id": 9,
     "topic": "Categorize",
-    "prompt": "Sort each sense: write SO for somatic (general) sense or SP for special sense.",
+    "prompt": "Sort each sense as a somatic (general) sense or a special sense. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -2109,7 +2109,7 @@ const UNIT3_TESTS = [
    {
     "id": 10,
     "topic": "Matching",
-    "prompt": "Match each special sense to the neural structures involved.",
+    "prompt": "Match each special sense to the neural structures involved. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -2149,7 +2149,7 @@ const UNIT3_TESTS = [
    {
     "id": 11,
     "topic": "Matching",
-    "prompt": "Vocabulary: match each eye part to its job.",
+    "prompt": "Vocabulary: match each eye part to its job. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
@@ -3078,7 +3078,7 @@ const UNIT3_TESTS = [
    {
     "id": 28,
     "topic": "Categorize",
-    "prompt": "Write S (sympathetic) or P (parasympathetic) for each.",
+    "prompt": "Categorize each response as sympathetic or parasympathetic. Tap a term, then tap its box.",
     "type": "dragdrop",
     "zones": [
      {
